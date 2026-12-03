@@ -8,7 +8,7 @@ or round-trip a native MRB scene bundle through MCP. Configure native cameras an
 orthogonal slices, then render bounded PNG previews.
 
 **Current candidate:** trusted local synthetic workflows with exact
-**dcc-mcp-core 0.20.41 / dcc-mcp-server 0.20.41** dependencies. Native Slicer,
+**dcc-mcp-core 0.22.2 / dcc-mcp-server 0.22.2** dependencies. Native Slicer,
 graphical camera/render and native MCP cancellation acceptance must be rerun for
 this candidate. The earlier Linux native evidence used **Slicer 5.10.0 /
 Python 3.12.10 / Core and server 0.20.39**; it does not qualify the upgraded
@@ -94,7 +94,7 @@ registered slugs. This package does not implement its own MCP wire protocol.
   layout. This captures only Slicer view buffers, never the desktop or other apps
 - Windows/macOS and Slicer versions outside the 5.10 family are not supported by
   this profile. Earlier native acceptance used 5.10.0 with runtime 0.20.39;
-  the 0.20.41 candidate still requires the same native acceptance procedure
+  the 0.22.2 candidate still requires the same native acceptance procedure
 
 ## Development
 
