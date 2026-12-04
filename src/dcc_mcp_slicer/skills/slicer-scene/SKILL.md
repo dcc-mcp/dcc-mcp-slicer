@@ -2,7 +2,7 @@
 name: slicer-scene
 description: Inspect and create bounded synthetic volumes and polygonal spheres in 3D Slicer, edit spheres, configure native cameras/slices, render PNG previews, and save or reopen synthetic scene bundles.
 license: MIT
-compatibility: "3D Slicer 5.10, embedded Python 3.12; dcc-mcp-core ==0.20.41, dcc-mcp-server ==0.20.41; native revalidation pending"
+compatibility: "3D Slicer 5.10, embedded Python 3.12; dcc-mcp-core ==0.22.2, dcc-mcp-server ==0.22.2; native revalidation pending"
 metadata:
   dcc-mcp:
     dcc: slicer

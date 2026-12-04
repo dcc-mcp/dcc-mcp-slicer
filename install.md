@@ -6,10 +6,14 @@ Use a fresh supported Slicer installation and a separate process. Initial
 validation targets Slicer 5.10.0's embedded Python 3.12. Do not install the unrelated
 PyPI package named `slicer`. Review the adapter and Core dependencies first.
 
-This checkout is the **Core/server 0.20.41 candidate**. The earlier native
-acceptance used 0.20.39 and does not qualify this upgrade. Keep the frozen older
-wheel and dependency environment for rollback; use a new isolated dependency
-directory for the candidate. See [the upgrade record](docs/RUNTIME_UPGRADE_0_20_41.md)
+This checkout is the **Core/server 0.22.2 candidate**. Install the official
+`dccmcp` CLI (or its `dcc-mcp` alias) first and use it as the standard
+installation and enablement path; see the
+[official installation guide](https://github.com/dcc-mcp/dcc-mcp-core/blob/main/docs/guide/getting-started.md#installation).
+The earlier native acceptance used 0.20.39 and does not qualify this upgrade.
+Keep the frozen older wheel and dependency environment for rollback; use a new
+isolated dependency directory for the candidate. See
+[the upgrade record](docs/RUNTIME_UPGRADE_0_20_41.md)
 for exact scope and the required native, graphical and MCP revalidation.
 
 Create an empty trusted workspace for synthetic artifacts. Do not point it at a
@@ -72,11 +76,18 @@ identify the exact wheel by SHA-256, not the version string alone.
 
 ## Candidate dependency pins
 
-The package pins both `dcc-mcp-core==0.20.41` and `dcc-mcp-server==0.20.41`.
+The package pins both `dcc-mcp-core==0.22.2` and `dcc-mcp-server==0.22.2`.
+
+On PC8, the release wheel passed 121 portable tests on Python 3.10.19 and
+the installed wheel passed the native headless smoke in a disposable Linux
+container with checksum-verified Slicer 5.10.0 and embedded Python 3.12.10.
+The native smoke covered synthetic MRML/VTK readback, MRB save/reopen, real
+loopback MCP and clean shutdown. This does not qualify the separate graphical
+workflow or any patient-data workflow.
 The former 0.20.39 native profile remains historical evidence. Portable tests,
 installed package checks and plugin discovery are distinct from native host
 acceptance; a successful install does not qualify Slicer, camera rendering or
-native cancellation on 0.20.41. Package resolution cannot silently select a
+native cancellation on 0.22.2. Package resolution cannot silently select a
 different Core/server release. The adapter exposes the existing `slicer` plugin
 entry point and does not declare a command-line entry point.
 

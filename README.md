@@ -8,21 +8,38 @@ or round-trip a native MRB scene bundle through MCP. Configure native cameras an
 orthogonal slices, then render bounded PNG previews.
 
 **Current candidate:** trusted local synthetic workflows with exact
-**dcc-mcp-core 0.20.41 / dcc-mcp-server 0.20.41** dependencies. Native Slicer,
+**dcc-mcp-core 0.22.2 / dcc-mcp-server 0.22.2** dependencies. Native Slicer,
 graphical camera/render and native MCP cancellation acceptance must be rerun for
 this candidate. The earlier Linux native evidence used **Slicer 5.10.0 /
 Python 3.12.10 / Core and server 0.20.39**; it does not qualify the upgraded
-runtime. See the [runtime upgrade and rollback record](docs/RUNTIME_UPGRADE_0_20_41.md).
+runtime. The adapter requires Python 3.10 or newer; the organization-wide
+Python 3.7 compatibility baseline applies to shared core libraries, not to
+hosts such as 3D Slicer that embed a newer interpreter. See the
+[runtime upgrade and rollback record](docs/RUNTIME_UPGRADE_0_20_41.md).
 Synthetic data only; no patient data, medical interpretation, clinical claims,
 DICOM import or arbitrary scene-file loading.
 
 ## Quick start
 
-Install this checkout with Slicer's bundled **PythonSlicer**, not system Python:
+The standard control-plane path is the official `dccmcp` CLI, also available as
+its `dcc-mcp` compatibility alias. Install the CLI from the official
+[installation guide](https://github.com/dcc-mcp/dcc-mcp-core/blob/main/docs/guide/getting-started.md#installation),
+then install this adapter into Slicer's bundled **PythonSlicer**, not system
+Python. Keep the exact Core and server pins used by this candidate:
 
 ```sh
-/path/to/Slicer/bin/PythonSlicer -m pip install /path/to/dcc-mcp-slicer
+npx --yes clawhub@0.23.1 install @loonghao/dcc-mcp
+dccmcp marketplace add-repo dcc-mcp/dcc-mcp-slicer --dcc slicer
+dccmcp marketplace install dcc-mcp-slicer --dcc slicer
+/path/to/Slicer/bin/PythonSlicer -m pip install 'dcc-mcp-core==0.22.2' 'dcc-mcp-server==0.22.2' /path/to/dcc-mcp-slicer
 ```
+
+Register the adapter with the CLI and enable it in the target DCC as described
+in the [adapter installation lifecycle](https://github.com/dcc-mcp/dcc-mcp-core/blob/main/docs/guide/adapter-install-lifecycle.md).
+Confirm the installed instance with `dccmcp list` and one narrow capability
+search before using the direct Slicer console path below. Manual dependency
+installation remains a fallback for isolated or offline validation, not the
+primary onboarding route.
 
 Set up a dedicated, trusted artifact directory, then run in a fresh Slicer
 Python console:
@@ -94,7 +111,7 @@ registered slugs. This package does not implement its own MCP wire protocol.
   layout. This captures only Slicer view buffers, never the desktop or other apps
 - Windows/macOS and Slicer versions outside the 5.10 family are not supported by
   this profile. Earlier native acceptance used 5.10.0 with runtime 0.20.39;
-  the 0.20.41 candidate still requires the same native acceptance procedure
+  the 0.22.2 candidate still requires the same native acceptance procedure
 
 ## Development
 
