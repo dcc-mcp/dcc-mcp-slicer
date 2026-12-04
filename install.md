@@ -6,10 +6,14 @@ Use a fresh supported Slicer installation and a separate process. Initial
 validation targets Slicer 5.10.0's embedded Python 3.12. Do not install the unrelated
 PyPI package named `slicer`. Review the adapter and Core dependencies first.
 
-This checkout is the **Core/server 0.22.2 candidate**. The earlier native
-acceptance used 0.20.39 and does not qualify this upgrade. Keep the frozen older
-wheel and dependency environment for rollback; use a new isolated dependency
-directory for the candidate. See [the upgrade record](docs/RUNTIME_UPGRADE_0_20_41.md)
+This checkout is the **Core/server 0.22.2 candidate**. Install the official
+`dccmcp` CLI (or its `dcc-mcp` alias) first and use it as the standard
+installation and enablement path; see the
+[official installation guide](https://github.com/dcc-mcp/dcc-mcp-core/blob/main/docs/guide/getting-started.md#installation).
+The earlier native acceptance used 0.20.39 and does not qualify this upgrade.
+Keep the frozen older wheel and dependency environment for rollback; use a new
+isolated dependency directory for the candidate. See
+[the upgrade record](docs/RUNTIME_UPGRADE_0_20_41.md)
 for exact scope and the required native, graphical and MCP revalidation.
 
 Create an empty trusted workspace for synthetic artifacts. Do not point it at a
